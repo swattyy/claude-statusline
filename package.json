@@ -1,0 +1,31 @@
+{
+  "name": "claude-statusline",
+  "version": "1.0.0",
+  "description": "A gradient context bar and stats display for Claude Code's status line",
+  "main": "statusline.js",
+  "bin": {
+    "claude-statusline": "./statusline.js"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "statusline",
+    "status-bar",
+    "context-window",
+    "cli",
+    "developer-tools"
+  ],
+  "author": "swatyy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swattyy/claude-statusline.git"
+  },
+  "homepage": "https://github.com/swattyy/claude-statusline",
+  "bugs": {
+    "url": "https://github.com/swattyy/claude-statusline/issues"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
