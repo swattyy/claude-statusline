@@ -84,7 +84,7 @@ All config is via environment variables. Set them in the `command` string or you
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `CLAUDE_SL_COMPACT_LIMIT` | `200000` | Token threshold to track % against |
+| `CLAUDE_SL_COMPACT_LIMIT` | `200000` | Token threshold to track % against (capped at the model's context window) |
 | `CLAUDE_SL_BAR_WIDTH` | `10` | Number of blocks in the bar |
 | `CLAUDE_SL_SHOW_COST` | `true` | Show session cost |
 | `CLAUDE_SL_SHOW_RATE` | `true` | Show rate limit info |

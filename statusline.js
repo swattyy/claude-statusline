@@ -21,12 +21,14 @@ process.stdin.on('end', () => {
     const model = j.model?.display_name || '?';
 
     // --- Context window ---
-    // Track against auto-compact threshold (default 200k), not the full context window
+    // Track against auto-compact threshold (default 200k), not the full context window.
+    // The threshold can't exceed the window, so % and label share one denominator.
     const ctxSize = j.context_window?.context_window_size || 200000;
+    const limit = Math.min(COMPACT_LIMIT, ctxSize);
     const rawPct = j.context_window?.used_percentage || 0;
     const usedTokens = Math.round(rawPct / 100 * ctxSize);
-    const ctxPct = ctxSize > COMPACT_LIMIT
-      ? Math.min(100, Math.floor(usedTokens / COMPACT_LIMIT * 100))
+    const ctxPct = ctxSize > limit
+      ? Math.min(100, Math.floor(usedTokens / limit * 100))
       : Math.floor(rawPct);
 
     // --- Gradient bar ---
@@ -50,7 +52,7 @@ process.stdin.on('end', () => {
       : ctxPct >= 50 ? '\x1b[33m'
       : '\x1b[32m';
     const tokUsedK = (usedTokens / 1000).toFixed(1);
-    const limitK = (COMPACT_LIMIT / 1000).toFixed(0);
+    const limitK = (limit / 1000).toFixed(0);
     const ctxLabel = `${ctxPct}% ${tokUsedK}k/${limitK}k`;
 
     // --- Rate limits (5h window) ---
