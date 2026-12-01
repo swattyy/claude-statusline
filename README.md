@@ -3,7 +3,7 @@
 A real-time context bar for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Shows your context usage, rate limits, cost, token count, and lines changed — all in one glanceable status line.
 
 ```
-Opus 4.6 (1M context) ██████░░░░ 62% 124.3k/200k  5h:34%  4h12m  $0.42  187.2k tok  +312-48
+Opus 4.6 (1M context) ██████░░░░ 62% 124.3k/200k 5h:34% 4h12m $0.42 187.2k tok +312-48
 ```
 
 ## What it shows
