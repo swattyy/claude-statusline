@@ -1,11 +1,14 @@
 {
-  "name": "claude-statusline",
+  "name": "@swattyy/claude-statusline",
   "version": "1.0.0",
   "description": "A gradient context bar and stats display for Claude Code's status line",
   "main": "statusline.js",
   "bin": {
     "claude-statusline": "./statusline.js"
   },
+  "files": [
+    "statusline.js"
+  ],
   "keywords": [
     "claude",
     "claude-code",

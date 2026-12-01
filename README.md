@@ -42,11 +42,17 @@ Then add to your Claude Code settings (`~/.claude/settings.json`):
 }
 ```
 
-### Option 2: npm global install
+### Option 2: npm global install (from GitHub)
 
 ```bash
-npm install -g claude-statusline
+npm install -g github:swattyy/claude-statusline
 ```
+
+This installs straight from this repo (needs `git` on your PATH). The
+`claude-statusline` package on the npm registry is an unrelated project by
+another author, so don't run `npm install -g claude-statusline`. If you
+installed that one earlier, uninstall it first; both provide a
+`claude-statusline` command.
 
 Then add to `~/.claude/settings.json`:
 
